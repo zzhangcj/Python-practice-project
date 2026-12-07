@@ -9,6 +9,7 @@ from app.models.user import User
 from app.services import equipment_service, kb_service, lab_service, reservation_service
 
 
+
 def build_tools(db: Session, current_user: User):
 
     @tool
@@ -71,7 +72,6 @@ def build_tools(db: Session, current_user: User):
             )
         except Exception as exc:
             return json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False)
-
 
     @tool
     def create_lab_reservation(
